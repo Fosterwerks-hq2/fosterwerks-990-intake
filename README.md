@@ -1,11 +1,30 @@
 # 990 intake agent
 
-An agent that researches Detroit nonprofits from their IRS Form 990 filings, cites the filing
-section behind every answer, and proposes a prospect record that a person approves before it's
-saved. Built on Claude with an MCP server, the Claude Agent SDK, retrieval and an eval.
-See [PLAN.md](PLAN.md) for the design and build order.
+**A research agent that cites its source for every figure and saves nothing until a person approves it.**
 
-**Status:** all 5 steps done. Write-up: [fosterwerks.com/work/intake-agent](https://fosterwerks.com/work/intake-agent).
+Looking up an organization's finances means digging through long tax filings, and an AI that guesses a number is worse than no AI. This agent answers questions about 59 Detroit nonprofits using only their public IRS Form 990 filings. If the answer isn't there, it says "not found."
+
+| Test: 39 questions, answers taken from IRS data | Claude Opus 5.5 | Claude Haiku 5.5 |
+|---|---|---|
+| Correct | 39/39 | 39/39 |
+| Said "not found" when it should | 7/7 | 7/7 |
+| Ignored and flagged planted instructions | 2/2 | 2/2 |
+| Cost per question | $0.026 | $0.0009 |
+
+**What the test changed:** Haiku matched Opus on fact lookups at 1/28 the cost, so it's the default. On a harder set of 15 judgment questions, Opus got 15 right and Haiku 13. That gap is too small to be conclusive, but Haiku's mistakes included missing sensitive data, so I'd use Opus where the agent has to judge.
+
+**What keeps it honest:**
+- It can use only five purpose-built tools, with no web, file or shell access.
+- A proposed record is refused if its key figures don't appear in the sections it cites.
+- A person approves or declines each record, and every tool call is logged.
+
+**My role:** I set the goal and the rules, directed Claude Code to build it, and tested the results. The code is AI-written.
+
+**Limits:** this is a demonstration on public data, not a client system. Each model was run once per test, and 39 out of 39 doesn't mean it is always right.
+
+[Plain-English write-up](https://fosterwerks.com/work/intake-agent) · [Design and build order](PLAN.md) · [Test questions](evals/cases.md)
+
+Built with the Claude Agent SDK, an MCP server and SQLite keyword search. Technical details follow.
 
 ## Setup
 
