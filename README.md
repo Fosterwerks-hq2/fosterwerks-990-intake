@@ -20,6 +20,8 @@ Looking up an organization's finances means digging through long tax filings, an
 
 **My role:** I set the goal and the rules, directed Claude Code to build it, and tested the results. The code is AI-written.
 
+Built by [Evan Foster](https://github.com/evanenergy-dev), founder of [Fosterwerks](https://fosterwerks.com).
+
 **Limits:** this is a demonstration on public data, not a client system. Each model was run once per test, and 39 out of 39 doesn't mean it is always right.
 
 [Plain-English write-up](https://fosterwerks.com/work/intake-agent) · [Design and build order](PLAN.md) · [Test questions](evals/cases.md)
